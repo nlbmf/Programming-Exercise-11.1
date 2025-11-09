@@ -1,0 +1,77 @@
+class TestTriangle {
+    public static void main(String[] args) {
+        java.util.Scanner input = new java.util.Scanner(System.in);
+
+        System.out.print("Enter side1: ");
+        double side1 = input.nextDouble();
+
+        System.out.print("Enter side2: ");
+        double side2 = input.nextDouble();
+
+        System.out.print("Enter side3: ");
+        double side3 = input.nextDouble();
+
+        input.nextLine(); 
+
+        System.out.print("Enter the color of the triangle: ");
+        String color = input.nextLine();
+
+        System.out.print("Is the triangle filled (true/false)? ");
+        String filledInput = input.nextLine();
+        boolean filled = filledInput.equalsIgnoreCase("true");
+
+        Triangle triangle = new Triangle(side1, side2, side3);
+        triangle.setColor(color);
+        triangle.setFilled(filled);
+
+        System.out.println("\n" + triangle);
+        System.out.println("Area: " + triangle.getArea());
+        System.out.println("Perimeter: " + triangle.getPerimeter());
+        System.out.println("Color: " + triangle.getColor());
+        System.out.println("Filled: " + triangle.isFilled());
+
+        input.close();
+    }
+}
+
+// Triangle class
+class Triangle extends GeometricObject {
+    private double side1, side2, side3;
+
+    public Triangle() { this(1.0, 1.0, 1.0); }
+    public Triangle(double s1, double s2, double s3) {
+        side1 = s1; side2 = s2; side3 = s3;
+    }
+
+    public double getSide1() { return side1; }
+    public double getSide2() { return side2; }
+    public double getSide3() { return side3; }
+
+    public double getPerimeter() { return side1 + side2 + side3; }
+
+    public double getArea() {
+        double s = getPerimeter() / 2;
+        return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+    }
+
+    public String toString() {
+        return "Triangle: side1 = " + side1 + " side2 = " + side2 + " side3 = " + side3;
+    }
+}
+
+// GeometricObject class
+abstract class GeometricObject {
+    private String color = "white";
+    private boolean filled;
+
+    protected GeometricObject() {}
+    protected GeometricObject(String c, boolean f) { color = c; filled = f; }
+
+    public String getColor() { return color; }
+    public void setColor(String c) { color = c; }
+    public boolean isFilled() { return filled; }
+    public void setFilled(boolean f) { filled = f; }
+
+    public abstract double getArea();
+    public abstract double getPerimeter();
+}
